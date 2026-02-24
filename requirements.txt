@@ -1,0 +1,17 @@
+# --- INFRAESTRUTURA E SERVIDOR ---
+flask
+requests
+psutil
+waitress
+
+# --- INTELIGÊNCIA ARTIFICIAL (PYTORCH) ---
+# Nota: Esta versão instala o suporte para CPU por padrão. 
+# Para a Vega 8 no Windows, usaremos DirectML posteriormente.
+torch
+torchvision
+torchaudio
+
+# --- UTILITÁRIOS ---
+# Para manipulação de JSON e Threads (nativos do Python, mas listados para clareza)
+# Para processamento de áudio futuro (se necessário)
+numpy

@@ -1,0 +1,40 @@
+[
+    {
+        "status": "BLOQUEADO",
+        "arquivo": "dna_manager.py",
+        "razao": "'dna_manager.py' \u00e9 core vital do backend. Intoc\u00e1vel.",
+        "timestamp": "2026-02-23T22:18:00.078788"
+    },
+    {
+        "status": "MUTA\u00c7\u00c3O APLICADA",
+        "arquivo": "audio_conversation.py",
+        "linhas": 17,
+        "tamanho_bytes": 592,
+        "mode": "overwrite",
+        "timestamp": "2026-02-23T22:20:03.911045"
+    },
+    {
+        "status": "MUTA\u00c7\u00c3O APLICADA",
+        "arquivo": "caminho/relativo/arquivo.js",
+        "linhas": 9,
+        "tamanho_bytes": 340,
+        "mode": "append",
+        "timestamp": "2026-02-23T22:21:23.797324"
+    },
+    {
+        "status": "MUTA\u00c7\u00c3O APLICADA",
+        "arquivo": "instrucoes_poderes.txt",
+        "linhas": 1,
+        "tamanho_bytes": 282,
+        "mode": "overwrite",
+        "timestamp": "2026-02-23T22:24:11.169162"
+    },
+    {
+        "status": "MUTA\u00c7\u00c3O APLICADA",
+        "arquivo": "static/speechRecognition.js",
+        "linhas": 20,
+        "tamanho_bytes": 609,
+        "mode": "overwrite",
+        "timestamp": "2026-02-23T22:25:11.223306"
+    }
+]

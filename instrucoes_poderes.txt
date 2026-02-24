@@ -1,0 +1,1 @@
+Para ativar o microfone e escutar a palavra-chave no navegador, você precisa garantir que as permissões do microfone estejam habilitadas e, em seguida, usar a API Web Speech. Crie um novo arquivo JavaScript que utilize 'SpeechRecognition' para escutar e processar a palavra-chave.

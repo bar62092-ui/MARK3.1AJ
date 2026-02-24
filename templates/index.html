@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS OS - Stark Industries</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="hud-container">
+        <div class="panel left-panel">
+            <div class="hud-box">
+                <div class="hud-title">SYSTEM DIAGNOSTICS</div>
+                <div class="stat-row"><span>CPU USAGE:</span> <span id="cpu-stat">00.0%</span></div>
+                <div class="progress-bar"><div class="fill" id="cpu-bar"></div></div>
+                <div class="stat-row"><span>MEMORY:</span> <span id="ram-stat">00.0%</span></div>
+                <div class="progress-bar"><div class="fill" id="ram-bar"></div></div>
+                <div class="stat-row"><span>UPTIME:</span> <span id="uptime-stat">ONLINE</span></div>
+            </div>
+            <div class="hud-box">
+                <div class="hud-title">NETWORK TRAFFIC</div>
+                <div class="wave-graph"></div>
+            </div>
+        </div>
+
+        <div class="panel center-panel">
+            <div class="top-header">
+                <div class="os-name">JARVIS OS <span class="version">v.3.2</span></div>
+                <div class="user-id">User: JOSIMAR</div>
+            </div>
+            
+            <div class="arc-container">
+                <div class="arc-ring outer-ring"></div>
+                <div class="arc-ring middle-ring"></div>
+                <div class="arc-ring inner-ring"></div>
+                <div class="arc-core"></div>
+            </div>
+            
+            <div class="status-indicator" id="jarvis-status">AWAITING DIRECTIVE...</div>
+        </div>
+
+        <div class="panel right-panel">
+            <div class="hud-box terminal-box">
+                <div class="hud-title">ACTIVE DIRECTIVE</div>
+                <div id="mic-status" class="mic-status">MIC: INITIALIZING (CLICK ANYWHERE TO START)</div>
+                <div id="chat-log" class="chat-log clean-log">
+                    </div>
+            </div>
+            
+            <div class="input-section" style="opacity: 0.15; transition: 0.3s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.15">
+                <input type="text" id="text-input" placeholder="Manual override..." autocomplete="off">
+                <button id="send-btn">EXEC</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-brand">STARK INDUSTRIES</div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

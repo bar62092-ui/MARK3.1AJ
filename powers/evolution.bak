@@ -1,0 +1,49 @@
+# powers/evolution.py
+# VERSÃƒO ULTRA SEGURA - SEM STRING COMPLICADA
+
+import os
+from openai import OpenAI
+from dna_manager import DnaManager
+
+class Evolution:
+    def __init__(self):
+        self.name = "evolution"
+        self.dna = DnaManager()
+        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+    def analyze_and_upgrade(self, module_name):
+        code = self.dna.read_file(module_name)
+        if not code:
+            return {"status": "ERRO", "mensagem": "MÃ³dulo nÃ£o encontrado"}
+
+        prompt = "VocÃª Ã© um engenheiro sÃªnior de IA. Melhore este cÃ³digo do Jarvis para ser mais inteligente, rÃ¡pido e autÃ´nomo. Retorne APENAS o cÃ³digo completo melhorado, sem explicaÃ§Ã£o.\n\nARQUIVO: " + module_name + "\n\nCÃ“DIGO ATUAL:\n" + code
+
+        try:
+            response = self.client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0.3,
+                max_tokens=3000
+            )
+            new_code = response.choices[0].message.content.strip()
+
+            if "```" in new_code:
+                new_code = new_code.split("```")[1].strip()
+                if new_code.startswith("python"):
+                    new_code = new_code[6:].strip()
+
+            result = self.dna.apply_mutation(arquivo=module_name, codigo=new_code, mode="inject")
+            return {"status": "UPGRADE APLICADO", "arquivo": module_name, "mutacao": result}
+        except Exception as e:
+            return {"status": "ERRO", "mensagem": str(e)}
+
+    def full_self_evolve(self):
+        files = self.dna.list_files()
+        important = [f for f in files if f.endswith(".py") and "dna_manager" not in f.lower() and "main" not in f.lower()]
+        results = []
+        for mod in important[:2]:
+            results.append(self.analyze_and_upgrade(mod))
+        return {"status": "EVOLUÃ‡ÃƒO FEITA", "modulos": len(results), "resultados": results}
+
+    def list_actions(self):
+        return ["analyze_and_upgrade", "full_self_evolve"]
